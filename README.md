@@ -9,6 +9,11 @@ through the [Model Context Protocol](https://modelcontextprotocol.io), so you ca
 "What should we post this week?" or "What did our competitors change?" and get answers
 from your own live data, not from general web knowledge.
 
+It powers the **IntelCue Claude connector** (listed in
+[Claude's Connectors Directory](https://claude.ai/directory/connectors/intelcue)), the
+official **IntelCue ChatGPT app**, and any other AI assistant that supports remote MCP
+servers.
+
 ## How it works
 
 1. **You choose the sources** in IntelCue: newsletters, blogs, news keywords, YouTube
@@ -21,56 +26,56 @@ from your own live data, not from general web knowledge.
 
 ## Server details
 
-- **Endpoint:** `https://api.intelcue.ai/v1/mcp/sse`
-- **Transport:** Streamable HTTP (official MCP SDK). The path ends in `/sse` for
-  historical reasons; the server does not use the legacy SSE transport.
+- **Endpoint:** `https://api.intelcue.ai/v1/mcp`
+- **Legacy endpoint:** `https://api.intelcue.ai/v1/mcp/sse`, used by the ChatGPT app,
+  Smithery and older setups. It runs the same server; the path ends in `/sse` for
+  historical reasons.
+- **Transport:** Streamable HTTP (official MCP SDK). The server does not use the legacy
+  SSE transport on either path.
 - **Auth:** OAuth 2.0 with dynamic client registration and PKCE. At sign-in you paste
   your IntelCue API key (`ic_sk_…`). Clients without OAuth can send the key as
   `Authorization: Bearer ic_sk_…` or in the `x-api-key` header.
 - **Access:** read-only. Every response is scoped to your own workspace. Nothing is
   posted, changed or deleted on your behalf.
+- **Plan:** the connection is part of IntelCue Pro.
 
 **Get your API key** on the Connect page in your [IntelCue dashboard](https://www.intelcue.ai).
 
 ## Connect
 
-### Claude (claude.ai, Claude Desktop, Claude mobile)
+### Claude: the IntelCue Claude connector
 
-**From the connectors directory:**
+**From the Connectors Directory (recommended):**
 
-1. In Claude, open **Settings → Connectors** and browse the directory.
-2. Search for **IntelCue** and click **Connect**.
-3. On the IntelCue sign-in page, paste your API key and confirm.
+1. Open the [IntelCue listing in Claude's Connectors Directory](https://claude.ai/directory/connectors/intelcue)
+   and add it to Claude.
+2. On the IntelCue sign-in page that opens, paste your API key and confirm.
 
-**As a custom connector** (works on any paid Claude plan):
+**As a custom connector** (for example if you prefer to add it by hand):
 
-1. Open **Settings → Connectors → Add custom connector**.
-2. Name: `IntelCue`. URL: `https://api.intelcue.ai/v1/mcp/sse`.
-3. Claude preselects SSE because the URL ends in `/sse`. Open **Advanced** and choose
-   **Streamable HTTP**.
-4. Click **Add**, then paste your API key on the IntelCue sign-in page.
+1. In Claude, open **Customize → Connectors**, click **+**, then **Add custom connector**.
+2. Name: `IntelCue`. URL: `https://api.intelcue.ai/v1/mcp`.
+3. Click **Add**, then paste your API key on the IntelCue sign-in page.
+
+Custom connectors are available on Claude's free and paid plans (free accounts can add
+one); see Claude's
+[custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ### ChatGPT
 
 IntelCue is an official ChatGPT app. In ChatGPT, search the Plugins directory for
-**IntelCue**, click **+**, then **Sign in with IntelCue** and paste your API key.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http intelcue https://api.intelcue.ai/v1/mcp/sse
-```
-
-Then run `/mcp` in Claude Code and sign in with your API key.
+**IntelCue** (or open the
+[IntelCue app](https://chatgpt.com/plugins/plugin_asdk_app_6a6dc91907c08191b8634b76a0f844b1)),
+click **+**, then **Sign in with IntelCue** and paste your API key.
 
 ### Smithery
 
-Install from the [Smithery listing](https://smithery.ai) (`intelcue/intelcue`) and paste
+Install from the [Smithery listing](https://smithery.ai/servers/intelcue/intelcue) (`intelcue/intelcue`) and paste
 your API key when prompted.
 
 ### Any other MCP client
 
-Point the client at `https://api.intelcue.ai/v1/mcp/sse` over Streamable HTTP and either
+Point the client at `https://api.intelcue.ai/v1/mcp` over Streamable HTTP and either
 complete the OAuth flow or send your key in the `x-api-key` header.
 
 ## Tools
@@ -120,14 +125,15 @@ scoped to your workspace.
 
 **Do I need an IntelCue account?**
 Yes. The server returns data from your IntelCue workspace, so you need an account and an
-API key from the Connect page.
+API key from the Connect page. The connection is part of IntelCue Pro.
 
 **Can the assistant change anything in my account?**
 No. Every tool is read-only.
 
 **Which assistants are supported?**
-Claude (web, Desktop, mobile and Claude Code), ChatGPT, and any client that supports
-remote MCP servers over Streamable HTTP.
+Claude through the IntelCue Claude connector (claude.ai and Claude Desktop), ChatGPT
+through the official IntelCue app, and any other client that supports remote MCP servers
+over Streamable HTTP.
 
 **Is my data shared with other users?**
 No. Every tool call is scoped to your own workspace.
