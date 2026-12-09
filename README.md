@@ -27,8 +27,8 @@ servers.
 ## Server details
 
 - **Endpoint:** `https://api.intelcue.ai/v1/mcp`
-- **Legacy endpoint:** `https://api.intelcue.ai/v1/mcp/sse`, used by the ChatGPT app,
-  Smithery and older setups. It runs the same server; the path ends in `/sse` for
+- **Legacy endpoint:** `https://api.intelcue.ai/v1/mcp/sse`, used by the ChatGPT app
+  and older setups. It runs the same server; the path ends in `/sse` for
   historical reasons.
 - **Transport:** Streamable HTTP (official MCP SDK). The server does not use the legacy
   SSE transport on either path.
@@ -68,11 +68,6 @@ IntelCue is an official ChatGPT app. In ChatGPT, search the Plugins directory fo
 [IntelCue app](https://chatgpt.com/plugins/plugin_asdk_app_6a6dc91907c08191b8634b76a0f844b1)),
 click **+**, then **Sign in with IntelCue** and paste your API key.
 
-### Smithery
-
-Install from the [Smithery listing](https://smithery.ai/servers/intelcue/intelcue) (`intelcue/intelcue`) and paste
-your API key when prompted.
-
 ### Any other MCP client
 
 Point the client at `https://api.intelcue.ai/v1/mcp` over Streamable HTTP and either
@@ -80,20 +75,18 @@ complete the OAuth flow or send your key in the `x-api-key` header.
 
 ## Tools
 
-All 9 tools are read-only (`readOnlyHint: true`), return structured output, and are
+All 7 tools are read-only (`readOnlyHint: true`), return structured output, and are
 scoped to your workspace.
 
 | Tool | What it returns |
 |------|-----------------|
 | `get_opportunities` | This week's ranked list of what to talk about: why it matters now, the supporting examples, and a ready-to-run prompt |
-| `get_trending_topics` | Trending topics with momentum scores, change deltas, mention counts and example articles |
+| `get_trending_topics` | Trending topics with a momentum level (Low to Very high), direction (rising, steady, cooling), mention counts and example articles |
 | `get_competitive_insights` | Competitive alerts ranked by severity |
 | `get_keywords` | Keywords and hashtags with volume and trend direction |
 | `get_front_page_brief` | The latest weekly Front Page brief summarizing your market |
-| `get_newsletter_content` | Recent newsletter issues from your tracked newsletters |
-| `get_blog_updates` | Recent posts from your monitored blogs and news feeds |
-| `get_x_updates` | Recent posts from your tracked X accounts |
-| `get_patent_filings` | Recent patent filings and grants from monitored companies |
+| `get_intel` | Recent items from every source you monitor in one call: newsletters, blogs, news, YouTube, website changes, patents (with patent numbers and companies), SEC filings, Google Ads (with a link to preview the ad), new subdomains and X posts. Filter by type, market or competitor, source, days or a search phrase; ask for full text to read whole newsletter issues and articles |
+| `get_sources` | The sources you monitor, with type, market or competitor, status and last sync |
 
 ## Example prompts
 
